@@ -1,0 +1,111 @@
+<mat-toolbar color="white" class="navbar">
+  <!-- Left: Logo -->
+  <div class="navbar__logo" routerLink="/">
+    <img src="assets/logo.svg" alt="TechRise" />
+    <span class="navbar__title">TechRise</span>
+  </div>
+
+  <!-- Desktop Links -->
+  <div class="navbar__links" *ngIf="isAuthenticated">
+    <a mat-button class="nav-link">About Us</a>
+    <a mat-button class="nav-link">Pricing</a>
+
+    <div class="navbar__profile" [matMenuTriggerFor]="profileMenu">
+      <img [src]="currentUser?.avatar || 'assets/user-avatar.svg'" [alt]="getUserDisplayName()"
+        class="navbar__avatar" />
+      <span class="navbar__name">{{ getUserDisplayName() }}</span>
+      <button mat-icon-button class="dropdown-btn">
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+    </div>
+
+    <button mat-icon-button class="search-btn">
+      <mat-icon>search</mat-icon>
+    </button>
+  </div>
+
+  <!-- Unauthenticated Links -->
+  <div class="navbar__auth-links" *ngIf="!isAuthenticated">
+    <a mat-button class="nav-link" (click)="onAboutUs()">About Us</a>
+    <a mat-button class="nav-link" (click)="onPricing()">Pricing</a>
+    <a mat-button routerLink="/login" class="auth-link">Sign In</a>
+
+    <!-- Dummy Profile Image -->
+    <div class="navbar__dummy-profile">
+      <img src="assets/user-avatar.svg" alt="User Profile" class="navbar__avatar" />
+    </div>
+  </div>
+
+  <!-- Mobile Menu Button -->
+  <button mat-icon-button class="mobile-menu-btn" (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+</mat-toolbar>
+
+<!-- Profile Menu -->
+<mat-menu #profileMenu="matMenu" class="profile-menu">
+  <button mat-menu-item (click)="onProfile()">
+    <mat-icon>person</mat-icon>
+    <span>Profile</span>
+  </button>
+  <button mat-menu-item (click)="onEditProfile()">
+    <mat-icon>edit</mat-icon>
+    Edit Profile
+  </button>
+  <button mat-menu-item (click)="onLogout()">
+    <mat-icon>logout</mat-icon>
+    <span>Logout</span>
+  </button>
+</mat-menu>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" [class.mobile-menu--open]="isMenuOpen" *ngIf="isMenuOpen">
+  <div class="mobile-menu__content">
+    <div class="mobile-menu__header">
+      <img src="assets/logo.svg" alt="TechRise" class="mobile-logo" />
+      <span class="mobile-title">TechRise</span>
+      <button mat-icon-button (click)="toggleMenu()" class="close-btn">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="mobile-menu__links">
+      <!-- Authenticated Mobile Menu -->
+      <div *ngIf="isAuthenticated">
+        <a mat-button class="mobile-nav-link">About Us</a>
+        <a mat-button class="mobile-nav-link">Pricing</a>
+
+        <div class="mobile-profile">
+          <img [src]="currentUser?.avatar || 'assets/user-avatar.svg'" [alt]="getUserDisplayName()"
+            class="mobile-avatar" />
+          <span class="mobile-name">{{ getUserDisplayName() }}</span>
+        </div>
+
+        <button mat-button class="mobile-nav-link" (click)="onProfile()">
+          <mat-icon>person</mat-icon>
+          Profile
+        </button>
+        <button mat-button class="mobile-nav-link btn" (click)="onEditProfile()">
+          <mat-icon>edit</mat-icon>
+          Edit Profile
+        </button>
+        <button mat-button class="mobile-nav-link logout-btn" (click)="onLogout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+
+      <!-- Unauthenticated Mobile Menu -->
+      <div *ngIf="!isAuthenticated">
+        <div class="mobile-dummy-profile">
+          <img src="assets/user-avatar.svg" alt="User Profile" class="mobile-avatar" />
+          <span class="mobile-name">Guest User</span>
+        </div>
+
+        <a mat-button class="mobile-nav-link" (click)="onAboutUs(); toggleMenu()">About Us</a>
+        <a mat-button class="mobile-nav-link" (click)="onPricing(); toggleMenu()">Pricing</a>
+        <a mat-button routerLink="/login" class="mobile-nav-link" (click)="toggleMenu()">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>

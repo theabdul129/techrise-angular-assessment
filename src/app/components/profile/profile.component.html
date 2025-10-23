@@ -1,0 +1,176 @@
+<div class="profile-container">
+  <!-- Authenticated User Content -->
+  <div *ngIf="isAuthenticated && user" class="authenticated-content">
+    <!-- Desktop Layout -->
+    <div class="desktop-layout">
+      <!-- Left Side - Profile Card -->
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <img [src]="getUserAvatar()" [alt]="user.username" class="avatar-image">
+        </div>
+        <h2 class="profile-name">{{ user.firstName }} {{ user.lastName }}</h2>
+        <button mat-outlined-button class="edit-profile-btn" (click)="onEditProfile()">
+          <mat-icon>edit</mat-icon>
+          Edit Profile
+        </button>
+
+      </div>
+
+      <!-- Right Side - Profile Info -->
+      <div class="profile-info">
+        <div class="info-header">
+          <h3 class="info-title">Profile Info</h3>
+          <div class="info-divider"></div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">
+              <mat-icon class="info-icon">person_outline</mat-icon>
+              <span class="label-text">Username</span>
+            </div>
+            <div class="info-value">{{ user.username }}</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">
+              <mat-icon class="info-icon">mail_outline</mat-icon>
+              <span class="label-text">Email</span>
+            </div>
+            <div class="info-value">{{ user.email }}</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">
+              <mat-icon class="info-icon">phone_outlined</mat-icon>
+              <span class="label-text">Phone</span>
+            </div>
+            <div class="info-value">{{ user.phone }}</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">
+              <mat-icon class="info-icon">event</mat-icon>
+              <span class="label-text">Birthdate</span>
+            </div>
+            <div class="info-value">{{ user.birthdate }}</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">
+              <mat-icon class="info-icon">location_on</mat-icon>
+              <span class="label-text">Country</span>
+            </div>
+            <div class="info-value">{{ user.country }}</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">
+              <mat-icon class="info-icon">language_outlined</mat-icon>
+              <span class="label-text">Website</span>
+            </div>
+            <div class="info-value">{{ user.website?user.website :'--' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Layout -->
+    <div class="mobile-layout">
+      <button mat-outlined-button class="mobile-edit-btn" (click)="onEditProfile()">
+        <mat-icon>edit_outlined</mat-icon>
+        Edit Profile
+      </button>
+
+
+      <div class="mobile-info">
+        <div class="mobile-hero">
+          <div class="mobile-profile">
+            <div class="mobile-avatar">
+              <img [src]="getUserAvatar()" [alt]="user.username" class="avatar-image">
+            </div>
+            <h2 class="mobile-name">{{ user.firstName }} {{ user.lastName }}</h2>
+
+          </div>
+        </div>
+        <div class="mobile-info-header">
+          <h3 class="mobile-info-title">Profile Info</h3>
+          <div class="mobile-info-divider"></div>
+        </div>
+
+        <div class="mobile-info-list">
+          <div class="mobile-info-item">
+            <div class="mobile-info-label">
+              <mat-icon class="mobile-info-icon">person_outline</mat-icon>
+              <span class="mobile-label-text">Username</span>
+            </div>
+            <div class="mobile-info-value">{{ user.username }}</div>
+          </div>
+
+          <div class="mobile-info-item">
+            <div class="mobile-info-label">
+              <mat-icon class="mobile-info-icon">mail_outline</mat-icon>
+              <span class="mobile-label-text">Email</span>
+            </div>
+            <div class="mobile-info-value">{{ user.email }}</div>
+          </div>
+
+          <div class="mobile-info-item">
+            <div class="mobile-info-label">
+              <mat-icon class="mobile-info-icon">phone</mat-icon>
+              <span class="mobile-label-text">Phone</span>
+            </div>
+            <div class="mobile-info-value">{{ user.phone }}</div>
+          </div>
+
+          <div class="mobile-info-item">
+            <div class="mobile-info-label">
+              <mat-icon class="mobile-info-icon">event</mat-icon>
+              <span class="mobile-label-text">Birthdate</span>
+            </div>
+            <div class="mobile-info-value">{{ user.birthdate }}</div>
+          </div>
+
+          <div class="mobile-info-item">
+            <div class="mobile-info-label">
+              <mat-icon class="mobile-info-icon">location_on</mat-icon>
+              <span class="mobile-label-text">Country</span>
+            </div>
+            <div class="mobile-info-value">{{ user.country }}</div>
+          </div>
+
+          <div class="mobile-info-item">
+            <div class="mobile-info-label">
+              <mat-icon class="mobile-info-icon">language_outlined</mat-icon>
+              <span class="mobile-label-text">Website</span>
+            </div>
+            <div class="mobile-info-value">{{ user.website?user.website :'--' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unauthenticated User Content -->
+  <div *ngIf="!isAuthenticated" class="unauthenticated-content">
+    <div class="auth-message-container">
+      <div class="auth-message-card">
+        <div class="auth-icon">
+          <mat-icon class="large-icon">account_circle</mat-icon>
+        </div>
+        <h2 class="auth-title">Welcome to TechRise</h2>
+        <p class="auth-subtitle">Please sign in to view your profile and access all features.</p>
+
+        <div class="auth-features">
+          <h3>What you can do with TechRise:</h3>
+          <ul>
+            <li><mat-icon>person</mat-icon> Create and manage your profile</li>
+            <li><mat-icon>photo_camera</mat-icon> Upload profile pictures</li>
+            <li><mat-icon>public</mat-icon> Connect with the community</li>
+            <li><mat-icon>settings</mat-icon> Customize your experience</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

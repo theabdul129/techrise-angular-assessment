@@ -1,0 +1,67 @@
+<div class="verify-container">
+  <div class="verify-card">
+    <div class="logo-section">
+      <img src="assets/logo.svg" alt="TechRise" class="logo">
+      <h1 class="app-title">TechRise</h1>
+    </div>
+
+    <div class="form-section">
+      <div class="icon-wrapper">
+        <mat-icon class="email-icon">mark_email_read</mat-icon>
+      </div>
+
+      <h2 class="verify-title">Verify Your Email</h2>
+      <p class="verify-subtitle">
+        We've sent a verification code to<br>
+        <strong>{{ email }}</strong>
+      </p>
+
+      <div class="otp-info">
+        <div class="info-card">
+          <mat-icon>info</mat-icon>
+          <div class="info-text">
+            <strong>For demo purposes:</strong><br>
+            Use OTP: <code>{{ hardcodedOtp }}</code>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="verificationForm" (ngSubmit)="onSubmit()" class="verify-form">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Enter 6-digit OTP</mat-label>
+          <input matInput type="text" formControlName="otp" placeholder="000000" maxlength="6" class="otp-input">
+          <mat-icon matSuffix>security</mat-icon>
+          <mat-error *ngIf="verificationForm.get('otp')?.invalid && verificationForm.get('otp')?.touched">
+            {{ getErrorMessage() }}
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="verify-btn"
+          [disabled]="verificationForm.invalid || isLoading">
+          <span *ngIf="!isLoading">Verify Email</span>
+          <span *ngIf="isLoading">Verifying...</span>
+        </button>
+      </form>
+
+      <div class="form-footer">
+        <p class="resend-text">Didn't receive the code?</p>
+
+        <button mat-button class="resend-btn" (click)="resendOtp()" [disabled]="isResendDisabled">
+          <ng-container *ngIf="isResendDisabled">
+            Resend available in {{ remainingTime }}s
+          </ng-container>
+
+          <ng-container *ngIf="!isResendDisabled">
+            Send OTP Again
+          </ng-container>
+        </button>
+
+
+        <p class="back-link">
+          <a routerLink="/login">Back to Login</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
