@@ -2,7 +2,7 @@
   <div class="login-card">
     <div class="logo-section">
       <img src="assets/logo.svg" alt="TechRise" class="logo">
-      <h1 class="app-title">TechRise</h1>
+      <h1 class="app-title antonio">TechRise</h1>
     </div>
 
     <div class="form-section">
@@ -21,7 +21,8 @@
 
         <mat-form-field appearance="outline" class="form-field">
           <mat-label>Password</mat-label>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter your password">
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+            placeholder="Enter your password">
           <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
             <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
@@ -30,7 +31,8 @@
           </mat-error>
         </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" class="login-btn" [disabled]="loginForm.invalid || isLoading">
+        <button mat-raised-button color="primary" type="submit" class="login-btn"
+          [disabled]="loginForm.invalid || isLoading">
           <span *ngIf="!isLoading">Sign In</span>
           <span *ngIf="isLoading">Signing In...</span>
         </button>
@@ -38,7 +40,7 @@
 
       <div class="form-footer">
         <p class="register-link">
-          Don't have an account? 
+          Don't have an account?
           <a routerLink="/register">Sign up here</a>
         </p>
       </div>

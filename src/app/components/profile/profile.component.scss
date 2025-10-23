@@ -101,7 +101,6 @@
     padding: 0.875rem 2rem;
     border: 1px solid #ddd;
     color: #666;
-    border-radius: 6px;
     font-weight: 400;
     font-size: 0.95rem;
     margin: 0 auto;
@@ -203,7 +202,6 @@
     margin-top: 25vh;
 
     .mobile-profile {
-      box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.05);
 
       .mobile-avatar {
         margin-bottom: 1rem;
@@ -240,15 +238,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border-radius: 6px;
     box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.05);
-
-    /* ✅ Align the button to the right */
     display: flex;
     margin-left: auto;
     justify-content: flex-end;
-
-    /* Optional — spacing from container edge */
     margin-right: 1rem;
     margin-top: 0.5rem;
 
@@ -382,6 +375,7 @@
         font-weight: 700;
         color: #333;
         margin: 0 0 1rem 0;
+        line-height: normal;
       }
 
       .auth-subtitle {
